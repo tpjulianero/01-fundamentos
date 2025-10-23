@@ -1,0 +1,66 @@
+Me puedes hacer un parrafo explicando que hace cada codigo 
+1. app.js
+console.log("Hola profe");
+
+2.let-vs-var.js
+var nombre = 'Wolverine'
+
+console.log(nombre);
+
+//var nombre = 'Profesor x';
+
+if (true) {
+    var nombre = 'Magneto';
+    console.log(nombre);
+}
+console.log(nombre);
+
+let i;
+for(let i=0; i<=5; i++){
+    console.log(i);
+}
+console.log(i);
+
+3. templates-literales.js
+let nombre = 'Deadpool';
+let real = 'Wade Winston';
+
+console.log(nombre + ' ' + real);
+console.log( `${nombre} ${real}`);
+
+let nombreCompleto = nombre + ' ' + real;
+let nombreTemplate = `${nombre} ${real}`;
+
+console.log(nombreCompleto === nombreTemplate);
+
+function getNombre (){
+    return `${nombre} ${real}`;
+}
+console.log(`El nombre de ${getNombre()}`);
+
+4. destructuracion.js
+let deadpool = {
+    nombre: 'Wade',
+    apellido: 'Winston',
+    poder: 'Regeneracion',
+    getNombre: function(){
+        return `${this.nombre} ${this.apellido} - poder: ${this.poder}`;
+    }
+}
+
+//1. Invocar una funcion
+
+console.log(deadpool.getNombre());
+
+//2. Obtener los atributos uno por uno
+
+let nom = deadpool.nombre;
+let ape = deadpool.apellido;
+let pod = deadpool.poder;
+
+console.log(nom, ape, pod);
+
+//3. Restructuracion (cambiar nombre por primer nombre)
+let {nombre: primerNombre, apellido, poder} = deadpool;
+
+console.log(primerNombre, apellido, poder);
